@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    This line is the privacy promise, enforced by your browser:
+    connect-src 'none' blocks fetch, XHR, WebSockets and beacons, and img-src
+    only allows this site plus blob:/data: images made in the page. No script
+    on this page can send your data anywhere, even if it wanted to.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord Recap: the one they wouldn't make</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="confetti-container" id="confetti" aria-hidden="true"></div>
+
+  <main class="container" id="landing">
+    <header class="hero">
+      <h1>Your Discord year, counted locally</h1>
+      <p class="lede">
+        Discord says it isn't allowed to touch your data for a recap.
+        GDPR says you can have all of it. So drop the package they sent you and
+        your browser does the counting.
+      </p>
+    </header>
+
+    <div class="drop" id="drop">
+      <p class="drop-title">Drop your Discord data package here</p>
+      <p class="drop-sub">the .zip from the email, or the folder you extracted it to</p>
+      <div class="drop-buttons">
+        <button class="button" type="button" id="pick-zip">Choose .zip</button>
+        <button class="button ghost" type="button" id="pick-folder">Choose extracted folder</button>
+      </div>
+      <input type="file" id="zip-input" accept=".zip,application/zip" hidden>
+      <input type="file" id="folder-input" webkitdirectory hidden>
+      <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+    </div>
+
+    <section class="section privacy">
+      <h2>Your messages stay in this tab</h2>
+      <p>
+        There's no server behind this page. It's a few static files, and the
+        analysis runs as JavaScript in your browser. A 5&nbsp;GB package is
+        fine: only the <code>Messages</code> folder gets read (plus emote
+        images from <code>Servers</code>). The rest of the zip is never even
+        decompressed.
+      </p>
+      <p>Don't take my word for it. Check:</p>
+      <ol>
+        <li>
+          <strong>Pull the plug.</strong> Load this page, switch off Wi&#8209;Fi
+          or unplug the cable, then drop your file. It works exactly the same.
+        </li>
+        <li>
+          <strong>Read the lock.</strong> View the page source. Near the top is a
+          <code>Content-Security-Policy</code> with <code>connect-src 'none'</code>.
+          Your browser enforces that, and it blocks every fetch, XHR and
+          WebSocket the page might try.
+        </li>
+        <li>
+          <strong>Watch the wire.</strong> Open DevTools, go to the Network tab,
+          and run your recap. Nothing goes out.
+        </li>
+        <li>
+          <strong>Read the code.</strong> About 800 lines, no libraries, no
+          analytics, no build step.
+          <a href="https://github.com/StoiaCode/DiscordDeCuckRecap" rel="noreferrer">It's on GitHub.</a>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>Don't have your package yet?</h2>
+      <ol>
+        <li>In Discord, open <strong>User Settings → Data &amp; Privacy</strong> (older clients call it <em>Privacy &amp; Safety</em>).</li>
+        <li>Scroll to the bottom and hit <strong>Request all of my Data</strong>.</li>
+        <li>Wait. They have up to 30 days. Go touch some grass.</li>
+      </ol>
+      <p class="warning">
+        That package has every message you ever sent, your login history and
+        your payment info. Don't share the download link or the file with anyone,
+        and don't upload it to any site that asks. This one never needs you to.
+      </p>
+    </section>
+  </main>
+
+  <main class="container" id="recap" hidden></main>
+</body>
+</html>

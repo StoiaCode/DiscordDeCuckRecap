@@ -40,6 +40,48 @@ Treat it like your bank password. Seriously.
 
 ---
 
+## Step 2: Get your recap in the browser (easiest)
+
+Open **https://stoiacode.github.io/DiscordDeCuckRecap/** and drop in the `.zip` Discord sent you. You don't need to extract it. No Python and no install either.
+
+"Upload your entire Discord history to some random website" sounds like the worst idea ever, I know. So nothing gets uploaded. The page is a handful of static files on GitHub Pages and your browser does all the counting. There's no backend at all, nowhere for your data to go even if I wanted it.
+
+You don't have to trust me on that. You can check it yourself:
+
+- **Kill your internet.** Load the page, turn off Wi-Fi, then drop your file in. You get the same recap. A page that phones home can't do that.
+- **Read the CSP.** The page sets `Content-Security-Policy: connect-src 'none'`. Your browser enforces that line and blocks every fetch, XHR, WebSocket and beacon the page tries to make. It's right at the top of [`web/index.html`](web/index.html).
+- **Watch DevTools.** Open the Network tab and run your recap. Nothing leaves the page.
+- **Read the code.** It's in [`web/`](web/) and runs about 800 lines of plain JavaScript. No dependencies, no build step, no analytics. GitHub Actions deploys that exact folder.
+
+### "But my package is 5 GB"
+
+Doesn't matter. A zip keeps its table of contents at the end of the file, so the page reads that first and then decompresses only `Messages/` (plus emote images from `Servers/`). The big `Activity/` dumps get skipped without ever being touched. Files get read in slices, never loaded into memory whole. Decompression uses the browser's built-in `DecompressionStream`.
+
+### What's in it
+
+Everything from the Python version, plus:
+- Pick any year in your package from the dropdown. No more editing `TARGET_YEAR`.
+- Your user ID gets read from `Account/user.json`. No more Developer Mode copy-paste.
+- Messages per month, per hour and per weekday, your busiest day and your top channels.
+- Already extracted the zip? Drop the folder instead.
+- Old packages with `messages.csv` work too.
+
+### Running it yourself
+
+Want zero trust in GitHub Pages too? Clone the repo and serve the folder locally:
+
+```bash
+python -m http.server 8000 --directory web
+```
+
+Then open http://localhost:8000. It has to go through a local server because browsers won't load JS modules from a `file://` page.
+
+---
+
+## The Python way (still works)
+
+Prefer the original scripts? They live in the repo and still work. Steps below.
+
 ## Step 2: Extract Your Data
 
 1. **Download the file** from the email link (it'll be a `.zip` file)
