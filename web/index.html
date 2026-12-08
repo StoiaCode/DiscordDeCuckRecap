@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    This line is the privacy promise, enforced by your browser:
+    connect-src 'none' blocks fetch, XHR, WebSockets and beacons, and img-src
+    only allows this site plus blob:/data: images made in the page. No script
+    on this page can send your data anywhere, even if it wanted to.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord Recap: the one they wouldn't make</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="confetti-container" id="confetti" aria-hidden="true"></div>
+
+  <main class="container" id="landing">
+    <header class="hero">
+      <h1>Your Discord year, counted locally</h1>
+      <p class="lede">
+        Discord won't make you a recap because it's supposedly not allowed to
+        look at your data. Fine. GDPR lets you download all of it, so do the
+        math yourself. Drop the package in and this tab counts everything.
+      </p>
+    </header>
+
+    <div class="drop" id="drop">
+      <p class="drop-title">Drop your Discord data package here</p>
+      <p class="drop-sub">the .zip from the email, or the folder you unpacked it into</p>
+      <div class="drop-buttons">
+        <button class="button" type="button" id="pick-zip">Choose .zip</button>
+        <button class="button ghost" type="button" id="pick-folder">Choose folder</button>
+      </div>
+      <input type="file" id="zip-input" accept=".zip,application/zip" hidden>
+      <input type="file" id="folder-input" webkitdirectory hidden>
+      <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+    </div>
+
+    <section class="section privacy">
+      <h2>Nothing gets uploaded</h2>
+      <p>
+        There's no server here. Just a few static files, and the counting runs
+        in your browser. Want proof? Load this page, turn off your Wi&#8209;Fi,
+        then drop your file in. You'll get the same recap.
+      </p>
+      <p>
+        Or check the rules the page sets for itself. Near the top of
+        the page source there's a <code>Content-Security-Policy</code> line
+        with <code>connect-src 'none'</code>. Your browser enforces it and
+        refuses every request this page tries to make. Open the Network tab in
+        DevTools while it runs if you want to watch that happen.
+      </p>
+      <p>
+        Multi-gigabyte packages are fine. Only the <code>Messages</code>
+        folder and the emote images in <code>Servers</code> get read. The
+        rest of the zip never even gets unpacked.
+      </p>
+      <p>
+        The whole thing is about 800 lines of plain JavaScript with no
+        dependencies.
+        <a href="https://github.com/StoiaCode/DiscordDeCuckRecap" rel="noreferrer">Read it on GitHub.</a>
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Don't have your package yet?</h2>
+      <ol>
+        <li>In Discord, open <strong>User Settings → Data &amp; Privacy</strong>. Older clients call it <em>Privacy &amp; Safety</em>.</li>
+        <li>Scroll all the way down and click <strong>Request all of my Data</strong>.</li>
+        <li>Wait. They get up to 30 days. Go touch some grass.</li>
+      </ol>
+      <p class="warning">
+        That package holds every message you've ever sent, your login history
+        and your payment info. Don't share the download link or the file with
+        anyone. If a site wants you to upload it, close the tab. This one
+        doesn't.
+      </p>
+    </section>
+  </main>
+
+  <main class="container" id="recap" hidden></main>
+</body>
+</html>
