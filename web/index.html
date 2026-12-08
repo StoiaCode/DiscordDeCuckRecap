@@ -22,18 +22,18 @@
     <header class="hero">
       <h1>Your Discord year, counted locally</h1>
       <p class="lede">
-        Discord says it isn't allowed to touch your data for a recap.
-        GDPR says you can have all of it. So drop the package they sent you and
-        your browser does the counting.
+        Discord won't make you a recap because it's supposedly not allowed to
+        look at your data. Fine. GDPR lets you download all of it, so do the
+        math yourself. Drop the package in and this tab counts everything.
       </p>
     </header>
 
     <div class="drop" id="drop">
       <p class="drop-title">Drop your Discord data package here</p>
-      <p class="drop-sub">the .zip from the email, or the folder you extracted it to</p>
+      <p class="drop-sub">the .zip from the email, or the folder you unpacked it into</p>
       <div class="drop-buttons">
         <button class="button" type="button" id="pick-zip">Choose .zip</button>
-        <button class="button ghost" type="button" id="pick-folder">Choose extracted folder</button>
+        <button class="button ghost" type="button" id="pick-folder">Choose folder</button>
       </div>
       <input type="file" id="zip-input" accept=".zip,application/zip" hidden>
       <input type="file" id="folder-input" webkitdirectory hidden>
@@ -41,49 +41,43 @@
     </div>
 
     <section class="section privacy">
-      <h2>Your messages stay in this tab</h2>
+      <h2>Nothing gets uploaded</h2>
       <p>
-        There's no server behind this page. It's a few static files, and the
-        analysis runs as JavaScript in your browser. A 5&nbsp;GB package is
-        fine: only the <code>Messages</code> folder gets read (plus emote
-        images from <code>Servers</code>). The rest of the zip is never even
-        decompressed.
+        There's no server here. Just a few static files, and the counting runs
+        in your browser. Want proof? Load this page, turn off your Wi&#8209;Fi,
+        then drop your file in. You'll get the same recap.
       </p>
-      <p>Don't take my word for it. Check:</p>
-      <ol>
-        <li>
-          <strong>Pull the plug.</strong> Load this page, switch off Wi&#8209;Fi
-          or unplug the cable, then drop your file. It works exactly the same.
-        </li>
-        <li>
-          <strong>Read the lock.</strong> View the page source. Near the top is a
-          <code>Content-Security-Policy</code> with <code>connect-src 'none'</code>.
-          Your browser enforces that, and it blocks every fetch, XHR and
-          WebSocket the page might try.
-        </li>
-        <li>
-          <strong>Watch the wire.</strong> Open DevTools, go to the Network tab,
-          and run your recap. Nothing goes out.
-        </li>
-        <li>
-          <strong>Read the code.</strong> About 800 lines, no libraries, no
-          analytics, no build step.
-          <a href="https://github.com/StoiaCode/DiscordDeCuckRecap" rel="noreferrer">It's on GitHub.</a>
-        </li>
-      </ol>
+      <p>
+        Or check the rules the page sets for itself. Near the top of
+        the page source there's a <code>Content-Security-Policy</code> line
+        with <code>connect-src 'none'</code>. Your browser enforces it and
+        refuses every request this page tries to make. Open the Network tab in
+        DevTools while it runs if you want to watch that happen.
+      </p>
+      <p>
+        Multi-gigabyte packages are fine. Only the <code>Messages</code>
+        folder and the emote images in <code>Servers</code> get read. The
+        rest of the zip never even gets unpacked.
+      </p>
+      <p>
+        The whole thing is about 800 lines of plain JavaScript with no
+        dependencies.
+        <a href="https://github.com/StoiaCode/DiscordDeCuckRecap" rel="noreferrer">Read it on GitHub.</a>
+      </p>
     </section>
 
     <section class="section">
       <h2>Don't have your package yet?</h2>
       <ol>
-        <li>In Discord, open <strong>User Settings → Data &amp; Privacy</strong> (older clients call it <em>Privacy &amp; Safety</em>).</li>
-        <li>Scroll to the bottom and hit <strong>Request all of my Data</strong>.</li>
-        <li>Wait. They have up to 30 days. Go touch some grass.</li>
+        <li>In Discord, open <strong>User Settings → Data &amp; Privacy</strong>. Older clients call it <em>Privacy &amp; Safety</em>.</li>
+        <li>Scroll all the way down and click <strong>Request all of my Data</strong>.</li>
+        <li>Wait. They get up to 30 days. Go touch some grass.</li>
       </ol>
       <p class="warning">
-        That package has every message you ever sent, your login history and
-        your payment info. Don't share the download link or the file with anyone,
-        and don't upload it to any site that asks. This one never needs you to.
+        That package holds every message you've ever sent, your login history
+        and your payment info. Don't share the download link or the file with
+        anyone. If a site wants you to upload it, close the tab. This one
+        doesn't.
       </p>
     </section>
   </main>

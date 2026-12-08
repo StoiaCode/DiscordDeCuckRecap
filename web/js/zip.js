@@ -40,7 +40,7 @@ async function findEndRecord(file) {
       const eocd64Offset = u64(tail, locator + 8);
       const z = await view(file, eocd64Offset, eocd64Offset + 56);
       if (z.getUint32(0, true) !== SIG_EOCD64) {
-        throw new Error('Broken ZIP64 archive: end record not where the locator says.');
+        throw new Error("This zip looks damaged. Download it again from Discord's email and try again.");
       }
       count = u64(z, 32);
       cdSize = u64(z, 40);
@@ -48,7 +48,7 @@ async function findEndRecord(file) {
     }
     return { count, cdSize, cdOffset };
   }
-  throw new Error("This doesn't look like a ZIP file.");
+  throw new Error("That isn't a zip file. Pick the .zip Discord emailed you.");
 }
 
 function readZip64Extra(dv, start, length, entry) {
@@ -78,7 +78,7 @@ export async function openZip(file) {
   let p = 0;
   for (let n = 0; n < count; n++) {
     if (cd.getUint32(p, true) !== SIG_CENTRAL) {
-      throw new Error('Broken ZIP archive: central directory is damaged.');
+      throw new Error("This zip looks damaged. Download it again from Discord's email and try again.");
     }
     const method = cd.getUint16(p + 10, true);
     const nameLength = cd.getUint16(p + 28, true);
@@ -103,14 +103,14 @@ export async function openZip(file) {
     if (!entry) throw new Error(`Not in archive: ${name}`);
     const local = await view(file, entry.localOffset, entry.localOffset + 30);
     if (local.getUint32(0, true) !== SIG_LOCAL) {
-      throw new Error(`Broken ZIP archive: bad local header for ${name}`);
+      throw new Error(`This zip looks damaged. Download it again from Discord's email and try again. (Couldn't read ${name}.)`);
     }
     const dataStart = entry.localOffset + 30 + local.getUint16(26, true) + local.getUint16(28, true);
     const raw = file.slice(dataStart, dataStart + entry.compressedSize);
 
     if (entry.method === 0) return raw.stream();
     if (entry.method === 8) return raw.stream().pipeThrough(new DecompressionStream('deflate-raw'));
-    throw new Error(`Unsupported compression method ${entry.method} for ${name}`);
+    throw new Error(`Your browser can't unpack ${name} (compression type ${entry.method}). Extract the zip yourself and choose the folder instead.`);
   }
 
   return {

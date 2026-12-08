@@ -77,7 +77,7 @@ async function run(getSource) {
     result = await analyze(source, ({ done, total, messages }) => {
       setStatus(`Reading channel ${fmt.format(done)} of ${fmt.format(total)} · ${fmt.format(messages)} messages so far`);
     });
-    if (!result.years.size) throw new Error('Found the Messages folder, but no messages with readable timestamps.');
+    if (!result.years.size) throw new Error('Found the Messages folder, but none of the messages had a date this page could read.');
 
     const thisYear = new Date().getFullYear();
     const years = [...result.years.keys()];

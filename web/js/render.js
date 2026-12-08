@@ -143,7 +143,7 @@ export function renderRecap(root, stats, { years, emojiUrl, onYear, onReset }) {
   }
 
   root.append(h('footer', { class: 'recap-footer' },
-    h('p', { text: 'Worked out in this browser tab. Nothing was uploaded anywhere.' }),
+    h('p', { text: 'Counted in this tab. Nothing left your computer.' }),
     h('button', { class: 'button ghost', type: 'button', onclick: onReset }, 'Load a different package'),
   ));
 
