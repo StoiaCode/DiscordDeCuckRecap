@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  Source for web/og.png, the image Discord (and everything else) shows when
+  someone posts the link. Regenerate with:
+    msedge --headless --hide-scrollbars --window-size=1200,630 --screenshot=web/og.png assets/og-card.html
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 64px 72px;
+    position: relative;
+  }
+  .tag { font-size: 26px; font-weight: 600; opacity: 0.85; letter-spacing: 0.5px; }
+  h1 { font-size: 76px; line-height: 1.05; font-weight: 800; margin: 28px 0 26px; max-width: 900px; }
+  p { font-size: 32px; line-height: 1.35; max-width: 820px; opacity: 0.95; }
+  .pills { position: absolute; left: 72px; bottom: 60px; display: flex; gap: 16px; }
+  .pill { background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 10px 26px; font-size: 26px; font-weight: 600; }
+  .bars { position: absolute; right: 72px; bottom: 60px; display: flex; align-items: flex-end; gap: 14px; height: 300px; }
+  .bars div { width: 34px; background: rgba(255,255,255,0.85); border-radius: 8px 8px 0 0; }
+</style>
+</head>
+<body>
+  <div class="tag">Discord Recap · DIY edition</div>
+  <h1>The recap Discord &ldquo;wasn&rsquo;t allowed&rdquo; to make.</h1>
+  <p>Drop in your GDPR data package and your browser counts every message. Nothing gets uploaded.</p>
+  <div class="pills"><span class="pill">Works offline</span><span class="pill">Open source</span></div>
+  <div class="bars" aria-hidden="true">
+    <div style="height:38%"></div><div style="height:62%"></div><div style="height:47%"></div>
+    <div style="height:88%"></div><div style="height:70%"></div><div style="height:100%"></div>
+  </div>
+</body>
+</html>
